@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой кошелек</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section id="authSection">
+      <h1>Мой кошелек</h1>
+      <form id="loginForm" novalidate>
+        <label for="loginPassword">Пароль</label>
+        <input id="loginPassword" type="password" inputmode="numeric" maxlength="8" placeholder="0000" required>
+        <p id="loginError" class="error"></p>
+        <button type="submit">Войти</button>
+      </form>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <header class="row">
+        <h2>Кошелек</h2>
+        <button id="logoutBtn" type="button">Выйти</button>
+      </header>
+
+      <section>
+        <h3>Текущий баланс</h3>
+        <p id="balanceValue">0 ₽</p>
+      </section>
+
+      <section>
+        <h3>Добавить операцию</h3>
+        <form id="transactionForm" novalidate>
+          <label for="transactionType">Тип</label>
+          <select id="transactionType">
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+          </select>
+
+          <label for="transactionAmount">Сумма</label>
+          <input id="transactionAmount" type="text" inputmode="numeric" placeholder="Например 10000" required>
+
+          <div id="categorySelectWrap">
+            <label for="expenseCategory">Категория расхода</label>
+            <select id="expenseCategory"></select>
+          </div>
+
+          <label for="transactionComment">Комментарий (необязательно)</label>
+          <input id="transactionComment" type="text" maxlength="60">
+
+          <p id="transactionError" class="error"></p>
+          <button type="submit">Сохранить</button>
+        </form>
+      </section>
+
+      <section>
+        <h3>Категории расходов</h3>
+        <form id="categoryForm" novalidate>
+          <label for="newCategoryName">Новая категория</label>
+          <input id="newCategoryName" type="text" maxlength="30" required>
+          <p id="categoryError" class="error"></p>
+          <button type="submit">Добавить категорию</button>
+        </form>
+        <ul id="categoryList"></ul>
+      </section>
+
+      <section>
+        <h3>Статистика</h3>
+        <div class="row">
+          <button class="periodBtn active" data-period="day" type="button">День</button>
+          <button class="periodBtn" data-period="week" type="button">Неделя</button>
+          <button class="periodBtn" data-period="month" type="button">Месяц</button>
+        </div>
+        <p>Доход: <strong id="periodIncome">0 ₽</strong></p>
+        <p>Расход: <strong id="periodExpense">0 ₽</strong></p>
+        <p>Разница: <strong id="periodDiff">0 ₽</strong></p>
+        <h4>Расходы по категориям</h4>
+        <ul id="categoryStats"></ul>
+      </section>
+
+      <section>
+        <h3>Рекомендации</h3>
+        <ul id="tipsList"></ul>
+      </section>
+
+      <section>
+        <h3>Последние операции</h3>
+        <ul id="transactionList"></ul>
+      </section>
+
+      <section>
+        <h3>Смена пароля</h3>
+        <form id="passwordForm" novalidate>
+          <label for="oldPassword">Старый пароль</label>
+          <input id="oldPassword" type="password" inputmode="numeric" maxlength="8" required>
+
+          <label for="newPassword">Новый пароль</label>
+          <input id="newPassword" type="password" inputmode="numeric" maxlength="8" required>
+
+          <label for="confirmPassword">Повторите пароль</label>
+          <input id="confirmPassword" type="password" inputmode="numeric" maxlength="8" required>
+
+          <p id="passwordError" class="error"></p>
+          <p id="passwordSuccess" class="success"></p>
+          <button type="submit">Обновить пароль</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
